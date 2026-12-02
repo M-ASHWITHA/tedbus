@@ -3,7 +3,7 @@
 export const url: string =
   window.location.hostname === 'localhost'
     ? 'http://localhost:5000/'
-    : 'https://YOUR-RENDER-URL.onrender.com/';
+    : 'https://tedbus-api-p4db.onrender.com/';
 
 // "Sign in with Google" client id (used by the navbar). Replace it if you create your own.
 export const googleClientId: string =
