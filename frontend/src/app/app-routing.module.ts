@@ -1,0 +1,29 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { LandingPageComponent } from './Component/landing-page/landing-page.component';
+import { SelectbusPageComponent } from './Component/selectbus-page/selectbus-page.component';
+import { PaymentPageComponent } from './Component/payment-page/payment-page.component';
+import { ProfilePageComponent } from './Component/profile-page/profile-page.component';
+import { CommunityFeedComponent } from './Component/community/community-feed.component';
+import { PostFormComponent } from './Component/community/post-form.component';
+import { PostDetailComponent } from './Component/community/post-detail.component';
+import { CommunityUserComponent } from './Component/community/community-user.component';
+import { ModerationComponent } from './Component/community/moderation.component';
+const routes: Routes = [
+  {path: '',component:LandingPageComponent},
+  {path: 'select-bus',component:SelectbusPageComponent},
+  {path:'payment',component:PaymentPageComponent},
+  {path:'profile',component:ProfilePageComponent},
+  // Task 1: community
+  {path:'community',component:CommunityFeedComponent},
+  {path:'community/new',component:PostFormComponent},
+  {path:'community/post/:id',component:PostDetailComponent},
+  {path:'community/user/:id',component:CommunityUserComponent},
+  {path:'community/moderation',component:ModerationComponent}
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
