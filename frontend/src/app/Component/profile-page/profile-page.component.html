@@ -5,7 +5,7 @@
           <mat-icon style="color: grey; font-size: 30px; height: 100% ;width:100%;">perm_identity</mat-icon>
   
           <div class="leftPannel_eachListItem_text">
-            {{ 'Dashboard' }}
+            {{ 'Dashboard' | t }}
           </div>
   
         </li>
@@ -14,19 +14,19 @@
         <li class="leftPannel_eachListOption" (click)="handlelistitemclick('trips')">
           <i class="material-icons" style="color: grey; font-size: 30px;">location_on</i>
   
-          <div class="leftPannel_eachListItem_text">My Trips</div>
+          <div class="leftPannel_eachListItem_text">{{ 'My Trips' | t }}</div>
         </li>
         <div class="line"></div>
         <!-- Add other list items here -->
         <li class="leftPannel_eachListOption" (click)="handlelistitemclick('profile')">
           <i class="material-icons" style="color: grey; font-size: 30px;">settings</i>
-          <div class="leftPannel_eachListItem_text">My Profile</div>
+          <div class="leftPannel_eachListItem_text">{{ 'My Profile' | t }}</div>
         </li>
         <div class="line"></div>
         <li class="leftPannel_eachListOption" (click)="handlelistitemclick('wallet')">
           <i class="material-icons" style="color: grey; font-size: 30px;">account_balance_wallet</i>
   
-          <div class="leftPannel_eachListItem_text">Wallet</div>
+          <div class="leftPannel_eachListItem_text">{{ 'Wallet' | t }}</div>
         </li>
         <div class="line"></div>
       </ul>
@@ -38,44 +38,44 @@
       <app-my-trip [booking]="mytrip"></app-my-trip> 
     </div>
     <div *ngIf="selecteditem === 'wallet'">
-      Wallet feature coming soon...
+      {{ 'Wallet feature coming soon...' | t }}
     </div>
     <div *ngIf="selecteditem === 'profile'" class="rightPannel">
-      <span class="profileHeading">{{ 'My Profile' }}</span>
+      <span class="profileHeading">{{ 'My Profile' | t }}</span>
       <div class="profilebox">
         <div style="display: flex; justify-content: space-between">
           <div
             style="display: flex; flex-direction: column; margin-left: 20px; height: 50px; justify-content: space-evenly">
-            <div class="userDetailHeading">Your name</div>
-            <div class="userDetailInfo">{{ currentcustomer ? currentname : 'User' }}</div>
+            <div class="userDetailHeading">{{ 'Your name' | t }}</div>
+            <div class="userDetailInfo">{{ currentcustomer ? currentname : ('User' | t) }}</div>
           </div>
           <div
             style="display: flex; flex-direction: column; margin-left: 20px; height: 50px; justify-content: space-evenly">
-            <div class="userDetailHeading">Date of Birth</div>
+            <div class="userDetailHeading">{{ 'Date of Birth' | t }}</div>
             <div class="userDetailInfo">1993-03-04</div>
           </div>
         </div>
         <div style="display: flex; justify-content: space-between; margin-top: 5%">
           <div
             style="display: flex; flex-direction: column; margin-left: 20px; height: 50px; justify-content: space-evenly">
-            <div class="userDetailHeading">Gender</div>
+            <div class="userDetailHeading">{{ 'Gender' | t }}</div>
             <div class="userDetailInfo">{{ currentcustomer ? currentcustomer.gender : '-' }}</div>
           </div>
         </div>
         <div style="display: flex; justify-content: space-between; margin-top: 5%">
           <div class="contactLine"></div>
-          <div class="contactDetailsHeading">Contact Details</div>
+          <div class="contactDetailsHeading">{{ 'Contact Details' | t }}</div>
           <div class="contactLine"></div>
         </div>
         <div style="display: flex; justify-content: space-between; margin-top: 5%">
           <div
             style="display: flex; flex-direction: column; margin-left: 20px; height: 50px; justify-content: space-evenly">
-            <div class="userDetailHeading">email</div>
+            <div class="userDetailHeading">{{ 'email' | t }}</div>
             <div class="userDetailInfo">{{ currentcustomer ? currentemail : '-' }}</div>
           </div>
           <div
             style="display: flex; flex-direction: column; margin-left: 20px; height: 50px; justify-content: space-evenly">
-            <div class="userDetailHeading">phone</div>
+            <div class="userDetailHeading">{{ 'phone' | t }}</div>
             <div class="userDetailInfo">12345678</div>
           </div>
         </div>

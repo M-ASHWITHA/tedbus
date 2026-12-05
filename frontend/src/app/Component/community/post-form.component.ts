@@ -7,52 +7,52 @@ import { CommunityService, COMMUNITY_CATEGORIES } from '../../service/community.
   selector: 'app-post-form',
   template: `
     <div class="max-w-2xl mx-auto px-4 py-6">
-      <a routerLink="/community" class="text-sm text-gray-500 hover:underline">← Back to community</a>
-      <h1 class="text-2xl font-bold text-gray-800 mt-2 mb-4">Create a post</h1>
+      <a routerLink="/community" class="text-sm text-gray-500 hover:underline">{{ '← Back to community' | t }}</a>
+      <h1 class="text-2xl font-bold text-gray-800 mt-2 mb-4">{{ 'Create a post' | t }}</h1>
 
       <!-- not allowed to post -->
       <div *ngIf="cs.cannotPostReason" class="p-4 rounded-lg bg-yellow-50 border border-yellow-300 text-yellow-800">
-        {{ cs.cannotPostReason }}
+        {{ cs.cannotPostReason | t }}
       </div>
 
       <!-- the form -->
       <div *ngIf="!cs.cannotPostReason" class="bg-white rounded-xl border border-gray-200 p-4 md:p-6 flex flex-col gap-4">
 
         <label class="flex flex-col gap-1">
-          <span class="text-sm font-medium text-gray-700">Forum / topic</span>
+          <span class="text-sm font-medium text-gray-700">{{ 'Forum / topic' | t }}</span>
           <select [(ngModel)]="category" class="border border-gray-300 rounded-lg px-3 min-h-[44px] bg-white">
-            <option *ngFor="let c of categories" [value]="c.key">{{ c.label }}</option>
+            <option *ngFor="let c of categories" [value]="c.key">{{ c.label | t }}</option>
           </select>
         </label>
 
         <label class="flex flex-col gap-1">
-          <span class="text-sm font-medium text-gray-700">Title</span>
-          <input type="text" [(ngModel)]="title" maxlength="150" placeholder="e.g. Overnight Bangalore → Goa bus: what to expect"
+          <span class="text-sm font-medium text-gray-700">{{ 'Title' | t }}</span>
+          <input type="text" [(ngModel)]="title" maxlength="150" [placeholder]="'e.g. Overnight Bangalore → Goa bus: what to expect' | t"
                  class="border border-gray-300 rounded-lg px-3 min-h-[44px]">
         </label>
 
         <label class="flex flex-col gap-1">
-          <span class="text-sm font-medium text-gray-700">Your story or tip</span>
-          <textarea [(ngModel)]="body" rows="7" maxlength="5000" placeholder="Share your journey, tips for other travelers..."
+          <span class="text-sm font-medium text-gray-700">{{ 'Your story or tip' | t }}</span>
+          <textarea [(ngModel)]="body" rows="7" maxlength="5000" [placeholder]="'Share your journey, tips for other travelers...' | t"
                     class="border border-gray-300 rounded-lg px-3 py-2"></textarea>
           <span class="text-xs text-gray-400 text-right">{{ body.length }}/5000</span>
         </label>
 
         <div class="flex flex-col gap-2">
-          <span class="text-sm font-medium text-gray-700">Photo (optional)</span>
+          <span class="text-sm font-medium text-gray-700">{{ 'Photo (optional)' | t }}</span>
           <input #photo type="file" accept="image/*" (change)="onFile($event)" class="text-sm">
           <div *ngIf="preview" class="relative w-full max-w-sm">
-            <img [src]="preview" alt="Selected photo preview" class="rounded-lg w-full object-cover">
+            <img [src]="preview" [alt]="'Selected photo preview' | t" class="rounded-lg w-full object-cover">
             <button type="button" (click)="removePhoto(photo)"
-                    class="absolute top-2 right-2 bg-white/90 rounded-full px-3 py-1 text-sm shadow">Remove</button>
+                    class="absolute top-2 right-2 bg-white/90 rounded-full px-3 py-1 text-sm shadow">{{ 'Remove' | t }}</button>
           </div>
         </div>
 
-        <div *ngIf="error" class="p-3 rounded-lg bg-red-50 border border-red-300 text-red-700 text-sm">{{ error }}</div>
+        <div *ngIf="error" class="p-3 rounded-lg bg-red-50 border border-red-300 text-red-700 text-sm">{{ error | t }}</div>
 
         <button type="button" (click)="submit()" [disabled]="busy"
                 class="min-h-[48px] rounded-lg bg-[#d84e55] text-white font-medium hover:opacity-90 disabled:opacity-50">
-          {{ busy ? 'Posting…' : 'Publish post' }}
+          {{ (busy ? 'Posting…' : 'Publish post') | t }}
         </button>
       </div>
     </div>

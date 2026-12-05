@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogComponent } from './dialog/dialog.component';
+import { tr } from '../../i18n/i18n.service';
 @Component({
   selector: 'app-landing-page',
   templateUrl: './landing-page.component.html',
@@ -49,7 +50,7 @@ export class LandingPageComponent {
         });
       }
     } else {
-      alert("fill up the details!!!")
+      alert(tr('Please fill in all the details.'))
     }
   }
 }

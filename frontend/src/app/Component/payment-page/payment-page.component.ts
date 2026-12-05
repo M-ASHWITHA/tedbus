@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DataserviceService } from '../../service/dataservice.service';
 import { HttpClient } from '@angular/common/http';
 import { BusService } from '../../service/bus.service';
+import { tr } from '../../i18n/i18n.service';
 @Component({
   selector: 'app-payment-page',
   templateUrl: './payment-page.component.html',
@@ -71,7 +72,7 @@ getloggedinuser():any{
       this.customerid=JSON.parse(loggedinuserjson)
     }
     else{
-      alert("please login to continue")
+      alert(tr('Please sign in with Google (top right) to continue.'))
     }
     return null;
 }
@@ -79,11 +80,11 @@ getloggedinuser():any{
 makepayment():void{
   // Task 2: clear messages instead of failing silently
   if(!this.customerid || !this.customerid._id){
-    alert('Please sign in with Google (top right), then book again.');
+    alert(tr('Please sign in with Google (top right), then book again.'));
     return;
   }
   if(!this.routedetails || !this.routedetails.departureLocation || !this.routedetails.arrivalLocation){
-    alert('Your trip details were lost (this happens if you refresh the page). Please search for the bus again and book from the start.');
+    alert(tr('Your trip details were lost (this happens if you refresh the page). Please search for the bus again and book from the start.'));
     return;
   }
   let myBooking: any = {};
@@ -113,13 +114,13 @@ makepayment():void{
     this.busservice.addbusmongo(myBooking).subscribe({
       next:(response)=>{
         console.log('Bus post request success',response);
-        alert('Booking confirmed! You will find it in your profile under My Trips, and in your notifications.');
+        alert(tr('Booking confirmed! You will find it in your profile under My Trips, and in your notifications.'));
         this.router.navigate(['/profile']);
       },
       error:(error)=>{
         console.error('Post request failed',error)
         const reason = (error && error.error && error.error.message) ? error.error.message : 'Could not reach the server. Is the backend running?';
-        alert('Booking failed: ' + reason);
+        alert(tr('Booking failed: {reason}', { reason: tr(reason) }));
       }
     })
 }

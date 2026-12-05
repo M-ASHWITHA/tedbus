@@ -1,3 +1,4 @@
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import {MatMenuModule} from '@angular/material/menu';
@@ -45,6 +46,9 @@ import { NotificationBellComponent } from './Component/notifications/notificatio
 import { NotificationToastComponent } from './Component/notifications/notification-toast.component';
 import { NotificationsPageComponent } from './Component/notifications/notifications-page.component';
 import { AdminNotificationsComponent } from './Component/notifications/admin-notifications.component';
+// Task 3: languages (i18n)
+import { TranslatePipe, TdatePipe, NotifTextPipe } from './i18n/translate.pipe';
+import { LanguageSelectorComponent } from './i18n/language-selector.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -75,9 +79,14 @@ import { AdminNotificationsComponent } from './Component/notifications/admin-not
     NotificationBellComponent,
     NotificationToastComponent,
     NotificationsPageComponent,
-    AdminNotificationsComponent
+    AdminNotificationsComponent,
+    TranslatePipe,
+    TdatePipe,
+    NotifTextPipe,
+    LanguageSelectorComponent
   ],
   imports: [
+    MatTooltipModule,
     BrowserModule,
     AppRoutingModule,
     MatMenuModule,

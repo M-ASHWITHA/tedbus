@@ -5,7 +5,7 @@ import { NotificationService } from '../../service/notification.service';
 @Component({
   selector: 'app-notification-bell',
   template: `
-    <a routerLink="/notifications" aria-label="Notifications"
+    <a routerLink="/notifications" [attr.aria-label]="'Notifications' | t"
        class="relative flex items-center justify-center h-10 w-10 rounded-lg hover:bg-gray-100 cursor-pointer">
       <i class="fa-regular fa-bell text-[#4a4a4a] text-xl"></i>
       <span *ngIf="(ns.unread$ | async) as count"

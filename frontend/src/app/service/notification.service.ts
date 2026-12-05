@@ -42,6 +42,7 @@ export class NotificationService {
   get isAdmin(): boolean { return !!(this.user && this.user.role === 'admin'); }
 
   errorText(e: any): string {
+    if (e && e.status === 0) return 'err.network';
     return (e && e.error && e.error.message) || 'Something went wrong. Please try again.';
   }
 

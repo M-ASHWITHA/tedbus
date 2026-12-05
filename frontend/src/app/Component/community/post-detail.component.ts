@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { tr } from '../../i18n/i18n.service';
 import { CommunityService, COMMUNITY_CATEGORIES } from '../../service/community.service';
 
 // /community/post/:id  - read one post, like, comment, report, share
@@ -7,25 +8,25 @@ import { CommunityService, COMMUNITY_CATEGORIES } from '../../service/community.
   selector: 'app-post-detail',
   template: `
     <div class="max-w-3xl mx-auto px-4 py-6">
-      <a routerLink="/community" class="text-sm text-gray-500 hover:underline">← Back to community</a>
+      <a routerLink="/community" class="text-sm text-gray-500 hover:underline">{{ '← Back to community' | t }}</a>
 
-      <p *ngIf="loading" class="text-gray-500 py-10 text-center">Loading…</p>
-      <div *ngIf="error" class="mt-4 p-4 rounded-lg bg-red-50 border border-red-300 text-red-700">{{ error }}</div>
+      <p *ngIf="loading" class="text-gray-500 py-10 text-center">{{ 'Loading…' | t }}</p>
+      <div *ngIf="error" class="mt-4 p-4 rounded-lg bg-red-50 border border-red-300 text-red-700">{{ error | t }}</div>
 
-      <div *ngIf="notice" class="mt-4 p-3 rounded-lg bg-yellow-50 border border-yellow-300 text-yellow-800 text-sm">{{ notice }}</div>
+      <div *ngIf="notice" class="mt-4 p-3 rounded-lg bg-yellow-50 border border-yellow-300 text-yellow-800 text-sm">{{ notice | t }}</div>
 
       <article *ngIf="post" class="mt-3 bg-white rounded-xl border border-gray-200 overflow-hidden">
         <img *ngIf="post.imageUrl" [src]="post.imageUrl" [alt]="post.title" class="w-full max-h-[28rem] object-cover">
 
         <div class="p-4 md:p-6">
-          <span class="px-2 py-0.5 rounded-full bg-red-50 text-[#d84e55] text-xs font-medium">{{ label(post.category) }}</span>
+          <span class="px-2 py-0.5 rounded-full bg-red-50 text-[#d84e55] text-xs font-medium">{{ label(post.category) | t }}</span>
           <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mt-2 break-words">{{ post.title }}</h1>
 
           <div class="flex flex-wrap items-center gap-x-3 text-sm text-gray-500 mt-1">
             <a *ngIf="post.author" [routerLink]="['/community/user', post.author._id]" class="hover:underline">
-              {{ post.author.name }} <span *ngIf="post.author.isVerified" class="text-blue-500" title="Verified user">✔</span>
+              {{ post.author.name }} <span *ngIf="post.author.isVerified" class="text-blue-500" [title]="'Verified user' | t">✔</span>
             </a>
-            <span>{{ post.createdAt | date:'medium' }}</span>
+            <span>{{ post.createdAt | tdate:'medium' }}</span>
           </div>
 
           <p class="mt-4 text-gray-700 whitespace-pre-line break-words">{{ post.body }}</p>
@@ -34,34 +35,34 @@ import { CommunityService, COMMUNITY_CATEGORIES } from '../../service/community.
           <div class="flex flex-wrap items-center gap-2 mt-5">
             <button type="button" (click)="like()" class="px-4 min-h-[44px] rounded-full border"
                     [ngClass]="isLiked() ? 'bg-red-50 border-[#d84e55] text-[#d84e55]' : 'border-gray-300 text-gray-700 hover:bg-gray-50'">
-              👍 {{ post.likeCount }} {{ isLiked() ? 'Liked' : 'Like' }}
+              👍 {{ post.likeCount }} {{ (isLiked() ? 'Liked' : 'Like') | t }}
             </button>
             <button type="button" (click)="reportOpen = !reportOpen" class="px-4 min-h-[44px] rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50">
-              🚩 Report
+              {{ '🚩 Report' | t }}
             </button>
             <button *ngIf="canDelete()" type="button" (click)="remove()" class="px-4 min-h-[44px] rounded-full border border-red-300 text-red-600 hover:bg-red-50">
-              🗑 Delete
+              {{ '🗑 Delete' | t }}
             </button>
           </div>
 
           <!-- report -->
           <div *ngIf="reportOpen" class="mt-3 p-3 rounded-lg bg-gray-50 border border-gray-200 flex flex-col sm:flex-row gap-2">
             <select [(ngModel)]="reportReason" class="border border-gray-300 rounded-lg px-3 min-h-[44px] bg-white flex-1">
-              <option *ngFor="let r of reasons" [value]="r">{{ r }}</option>
+              <option *ngFor="let r of reasons" [value]="r">{{ r | t }}</option>
             </select>
-            <button type="button" (click)="sendReport()" class="px-4 min-h-[44px] rounded-lg bg-gray-800 text-white">Send report</button>
+            <button type="button" (click)="sendReport()" class="px-4 min-h-[44px] rounded-lg bg-gray-800 text-white">{{ 'Send report' | t }}</button>
           </div>
 
           <!-- share -->
           <div class="mt-5 pt-4 border-t border-gray-100">
-            <p class="text-sm font-medium text-gray-700 mb-2">Share this post</p>
+            <p class="text-sm font-medium text-gray-700 mb-2">{{ 'Share this post' | t }}</p>
             <div class="flex flex-wrap gap-2">
               <button type="button" (click)="share('whatsapp')" class="px-3 min-h-[40px] rounded-lg bg-green-500 text-white text-sm">WhatsApp</button>
               <button type="button" (click)="share('twitter')" class="px-3 min-h-[40px] rounded-lg bg-gray-900 text-white text-sm">X / Twitter</button>
               <button type="button" (click)="share('facebook')" class="px-3 min-h-[40px] rounded-lg bg-blue-600 text-white text-sm">Facebook</button>
               <button type="button" (click)="share('linkedin')" class="px-3 min-h-[40px] rounded-lg bg-sky-700 text-white text-sm">LinkedIn</button>
-              <button type="button" (click)="copyLink()" class="px-3 min-h-[40px] rounded-lg border border-gray-300 text-sm hover:bg-gray-50">Copy link</button>
-              <button *ngIf="canNativeShare" type="button" (click)="nativeShare()" class="px-3 min-h-[40px] rounded-lg border border-gray-300 text-sm hover:bg-gray-50">More…</button>
+              <button type="button" (click)="copyLink()" class="px-3 min-h-[40px] rounded-lg border border-gray-300 text-sm hover:bg-gray-50">{{ 'Copy link' | t }}</button>
+              <button *ngIf="canNativeShare" type="button" (click)="nativeShare()" class="px-3 min-h-[40px] rounded-lg border border-gray-300 text-sm hover:bg-gray-50">{{ 'More…' | t }}</button>
             </div>
           </div>
         </div>
@@ -69,18 +70,18 @@ import { CommunityService, COMMUNITY_CATEGORIES } from '../../service/community.
 
       <!-- comments -->
       <section *ngIf="post" class="mt-6">
-        <h2 class="text-lg font-semibold text-gray-800 mb-3">Comments ({{ post.comments ? post.comments.length : 0 }})</h2>
+        <h2 class="text-lg font-semibold text-gray-800 mb-3">{{ 'Comments ({n})' | t:{n: post.comments ? post.comments.length : 0} }}</h2>
 
         <div *ngIf="cs.cannotPostReason" class="p-3 rounded-lg bg-yellow-50 border border-yellow-300 text-yellow-800 text-sm mb-4">
-          {{ cs.cannotPostReason }}
+          {{ cs.cannotPostReason | t }}
         </div>
 
         <div *ngIf="!cs.cannotPostReason" class="flex flex-col gap-2 mb-4">
-          <textarea [(ngModel)]="commentText" rows="3" maxlength="1000" placeholder="Write a comment…"
+          <textarea [(ngModel)]="commentText" rows="3" maxlength="1000" [placeholder]="'Write a comment…' | t"
                     class="border border-gray-300 rounded-lg px-3 py-2"></textarea>
           <button type="button" (click)="sendComment()" [disabled]="sending"
                   class="self-end px-5 min-h-[44px] rounded-lg bg-[#d84e55] text-white disabled:opacity-50">
-            {{ sending ? 'Sending…' : 'Comment' }}
+            {{ (sending ? 'Sending…' : 'Comment') | t }}
           </button>
         </div>
 
@@ -90,11 +91,11 @@ import { CommunityService, COMMUNITY_CATEGORIES } from '../../service/community.
               <a *ngIf="c.author" [routerLink]="['/community/user', c.author._id]" class="font-medium text-gray-700 hover:underline">
                 {{ c.author.name }} <span *ngIf="c.author.isVerified" class="text-blue-500">✔</span>
               </a>
-              <span>{{ c.createdAt | date:'medium' }}</span>
+              <span>{{ c.createdAt | tdate:'medium' }}</span>
             </div>
             <p class="mt-1 text-gray-700 whitespace-pre-line break-words">{{ c.text }}</p>
           </div>
-          <p *ngIf="!post.comments || post.comments.length === 0" class="text-gray-500 text-sm">No comments yet.</p>
+          <p *ngIf="!post.comments || post.comments.length === 0" class="text-gray-500 text-sm">{{ 'No comments yet.' | t }}</p>
         </div>
       </section>
     </div>
@@ -210,7 +211,7 @@ export class PostDetailComponent implements OnInit {
     return this.cs.isAdmin || (!!this.post.author && this.post.author._id === me._id);
   }
   remove(): void {
-    if (!confirm('Delete this post permanently?')) return;
+    if (!confirm(tr('Delete this post permanently?'))) return;
     this.cs.deletePost(this.post._id).subscribe({
       next: () => this.router.navigate(['/community']),
       error: (e) => this.flash(this.cs.errorText(e)),

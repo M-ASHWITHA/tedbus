@@ -48,6 +48,7 @@ export class CommunityService {
   }
 
   errorText(e: any): string {
+    if (e && e.status === 0) return 'err.network';
     return (e && e.error && e.error.message) || 'Something went wrong. Please try again.';
   }
 

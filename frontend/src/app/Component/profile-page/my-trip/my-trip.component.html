@@ -4,57 +4,57 @@
     </div>
     <div style="display: flex; justify-content: space-evenly">
       <div class="SingleTrip__busdetails">
-        <div class="heading" style="font-weight: 600; font-size: large;">Bus Details</div>
+        <div class="heading" style="font-weight: 600; font-size: large;">{{ 'Bus Details' | t }}</div>
         <!-- Insertion for Departure, Arrival details, and fare -->
         <p>
-          <span class="material-icons" >radio_button_checked</span> Departure Location: {{ booking.departureDetails.city }}
+          <span class="material-icons" >radio_button_checked</span> {{ 'Departure Location' | t }}: {{ booking.departureDetails.city | t }}
         </p>
         <p>
-          <span class="material-icons" >radio_button_checked</span> Departure Time: {{ booking.departureDetails.time }}:00 hrs
+          <span class="material-icons" >radio_button_checked</span> {{ 'Departure Time' | t }}: {{ booking.departureDetails.time }}:00 {{ 'hrs' | t }}
         </p>
         <p>
-          <span class="material-icons" >radio_button_checked</span> Departure Date: {{ booking.departureDetails.date }}
+          <span class="material-icons" >radio_button_checked</span> {{ 'Departure Date' | t }}: {{ booking.departureDetails.date }}
         </p>
         <p>
-          <span class="material-icons" >radio_button_checked</span> Arrival Location: {{ booking.arrivalDetails.city }}
+          <span class="material-icons" >radio_button_checked</span> {{ 'Arrival Location' | t }}: {{ booking.arrivalDetails.city | t }}
         </p>
         <p>
-          <span class="material-icons" >radio_button_checked</span> Arrival Time: {{ booking.arrivalDetails.time }}:00 hrs
+          <span class="material-icons" >radio_button_checked</span> {{ 'Arrival Time' | t }}: {{ booking.arrivalDetails.time }}:00 {{ 'hrs' | t }}
         </p>
         <p>
-          <span class="material-icons" >radio_button_checked</span> Arrival Date: {{ booking.arrivalDetails.date }}
+          <span class="material-icons" >radio_button_checked</span> {{ 'Arrival Date' | t }}: {{ booking.arrivalDetails.date }}
         </p>
         <p>
-          <span class="material-icons" >radio_button_checked</span> Total Fare: {{ booking.fare }}
+          <span class="material-icons" >radio_button_checked</span> {{ 'Total Fare' | t }}: {{ booking.fare }}
         </p>
         <p style="margin-top:6px">
           <span style="padding:2px 10px;border-radius:999px;font-size:12px"
                 [style.background]="booking.status === 'cancelled' ? '#fee2e2' : '#dcfce7'"
-                [style.color]="booking.status === 'cancelled' ? '#b91c1c' : '#15803d'">{{ booking.status }}</span>
+                [style.color]="booking.status === 'cancelled' ? '#b91c1c' : '#15803d'">{{ booking.status | t }}</span>
           <button *ngIf="booking.status === 'upcoming'" type="button" (click)="cancel(booking)"
-                  style="margin-left:10px;min-height:36px;padding:0 14px;border:1px solid #d84e55;color:#d84e55;border-radius:8px;background:#fff">Cancel booking</button>
+                  style="margin-left:10px;min-height:36px;padding:0 14px;border:1px solid #d84e55;color:#d84e55;border-radius:8px;background:#fff">{{ 'Cancel booking' | t }}</button>
         </p>
       </div>
       <div class="SingleTrip__persondetails">
-        <div class="heading" style="font-weight: 600; font-size: large;">Passenger Details</div>
+        <div class="heading" style="font-weight: 600; font-size: large;">{{ 'Passenger Details' | t }}</div>
 
         <!-- Insertion for Passenger details -->
         <p>
-          <span class="material-icons" >arrow_right_alt</span> Contact Email: {{ booking.email }}
+          <span class="material-icons" >arrow_right_alt</span> {{ 'Contact Email' | t }}: {{ booking.email }}
           </p>
           <p>
-            <span class="material-icons" >arrow_right_alt</span> Contact Phone Number: {{ booking.phoneNumber }}
+            <span class="material-icons" >arrow_right_alt</span> {{ 'Contact Phone Number' | t }}: {{ booking.phoneNumber }}
           </p>
           <div class="SingleTrip__customerDetails__passenger">
             <div *ngFor="let passenger of booking.passengerDetails">
               <p>
-                <span class="material-icons" >arrow_right_alt</span> Name: {{ passenger.name }}
+                <span class="material-icons" >arrow_right_alt</span> {{ 'Name' | t }}: {{ passenger.name }}
               </p>
               <p>
-                <span class="material-icons" >arrow_right_alt</span> Gender: {{ passenger.gender }}
+                <span class="material-icons" >arrow_right_alt</span> {{ 'Gender' | t }}: {{ passenger.gender | t }}
               </p>
               <p>
-                <span class="material-icons" >arrow_right_alt</span> Age: {{ passenger.age }}
+                <span class="material-icons" >arrow_right_alt</span> {{ 'Age' | t }}: {{ passenger.age }}
               </p>
             </div>
           </div>

@@ -11,8 +11,8 @@ import { CommunityService, COMMUNITY_CATEGORIES } from '../../service/community.
       </a>
       <div class="p-4 flex flex-col gap-2 flex-1">
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="px-2 py-0.5 rounded-full bg-red-50 text-[#d84e55] font-medium">{{ label(post.category) }}</span>
-          <span *ngIf="popular" class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-600 font-medium">🔥 Popular</span>
+          <span class="px-2 py-0.5 rounded-full bg-red-50 text-[#d84e55] font-medium">{{ label(post.category) | t }}</span>
+          <span *ngIf="popular" class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-600 font-medium">{{ '🔥 Popular' | t }}</span>
         </div>
 
         <a [routerLink]="['/community/post', post._id]"
@@ -22,10 +22,10 @@ import { CommunityService, COMMUNITY_CATEGORIES } from '../../service/community.
 
         <div class="mt-auto pt-2 flex items-center justify-between gap-2 text-sm text-gray-500">
           <a *ngIf="post.author" [routerLink]="['/community/user', post.author._id]" class="hover:underline truncate">
-            {{ post.author.name }} <span *ngIf="post.author.isVerified" class="text-blue-500" title="Verified user">✔</span>
+            {{ post.author.name }} <span *ngIf="post.author.isVerified" class="text-blue-500" [title]="'Verified user' | t">✔</span>
           </a>
-          <span *ngIf="!post.author">Unknown traveler</span>
-          <span class="whitespace-nowrap">{{ post.createdAt | date:'mediumDate' }}</span>
+          <span *ngIf="!post.author">{{ 'Unknown traveler' | t }}</span>
+          <span class="whitespace-nowrap">{{ post.createdAt | tdate:'mediumDate' }}</span>
         </div>
 
         <div class="flex items-center gap-3 text-sm">

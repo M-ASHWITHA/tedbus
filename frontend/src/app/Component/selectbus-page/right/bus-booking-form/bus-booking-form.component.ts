@@ -22,6 +22,9 @@ passisbuisness:boolean=false
 passinsurance:boolean=false
 sendupdates:boolean=false
 passiscovid:boolean=false
+// validation message (an English key + values; the template translates it, so it also changes if the language is switched)
+errorMessage:string=''
+errorParams:any={}
 constructor(private router:Router, private dataservice:DataserviceService){}
 
 
@@ -53,7 +56,29 @@ handlePassAge(event: Event, index: number): void {
   this.passdetails[index].age = target.value;
 }
 
+private fail(message:string, params:any={}):void{
+  this.errorMessage=message
+  this.errorParams=params
+}
+
+// returns true when everything is filled in correctly
+private validate():boolean{
+  this.errorMessage=''
+  for(let i=0;i<this.selectedseat.length;i++){
+    const p=this.passdetails[i]
+    const n=i+1
+    if(!p || !p.name || p.name.trim().length<2){ this.fail('Please enter the name of passenger {n}.',{n}); return false }
+    if(!p.gender){ this.fail('Please choose the gender of passenger {n}.',{n}); return false }
+    const age=Number(p.age)
+    if(!p.age || isNaN(age) || age<1 || age>120){ this.fail('Please enter a valid age (1 to 120) for passenger {n}.',{n}); return false }
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.passemail||'')){ this.fail('Please enter a valid email address.'); return false }
+  if(!/^[0-9]{10}$/.test(String(this.passphn||''))){ this.fail('Please enter a valid 10-digit phone number.'); return false }
+  return true
+}
+
 handleproceedtopay():void{
+  if(!this.validate()) return
   const routeParams={
     operatorname:this.operatorname, 
     selectedseat:this.selectedseat,

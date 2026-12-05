@@ -2,44 +2,44 @@
 <div class="payment__fullContainer">
     <!-- left Container -->
     <div class="payment__fullContainer_leftContainer">
-        <input class="payment__fullContainer_rightContainer_inputOfferCOde" placeholder="ENTER OFFER CODE" />
+        <input class="payment__fullContainer_rightContainer_inputOfferCOde" [placeholder]="'ENTER OFFER CODE' | t" />
         <div class="payment__fullContainer_rightContainer_infobar">
             <div class="banner_chip">
                 <img src="https://s3.rdbuz.com/Images/webplatform/Common/Payment/safe-payments.svg" alt="CC" />
                 <div class="banner_text">
                   
-                    <div>Safe and Secure</div>
-                    <div>Online Payments</div>
+                    <div>{{ 'Safe and Secure' | t }}</div>
+                    <div>{{ 'Online Payments' | t }}</div>
                 </div>
             </div>
             <div class="banner_chip">
                 <img src="https://s3.rdbuz.com/Images/webplatform/Common/Payment/transactions.svg"
-                    alt="Million Transactions" />
+                    [alt]="'Million Transactions' | t" />
                 <div class="banner_text">
-                    <div>60+ million</div>
-                    <div>transactions</div>
+                    <div>{{ '60+ million' | t }}</div>
+                    <div>{{ 'transactions' | t }}</div>
                 </div>
             </div>
             <div class="banner_chip">
-                <img src="https://s3.rdbuz.com/Images/webplatform/Common/Payment/trust.svg" alt="Reliable" />
+                <img src="https://s3.rdbuz.com/Images/webplatform/Common/Payment/trust.svg" [alt]="'Reliable' | t" />
                 <div class="banner_text">
-                    <div>10+ years of</div>
-                    <div>Trust</div>
+                    <div>{{ '10+ years of' | t }}</div>
+                    <div>{{ 'Trust' | t }}</div>
                 </div>
             </div>
         </div>
         <div class="payment__fullContainer_leftContainer_paymentInstruments">
             <!-- Payment methods -->
             <div class="Payment__stripe">
-                <button class="Payment__stripe__button" (click)="makepayment()">Pay With Stripe</button>
+                <button class="Payment__stripe__button" (click)="makepayment()">{{ 'Pay With Stripe' | t }}</button>
             </div>
             <!-- Other Payment Methods -->
-            <div class="choose_payment_heading">Choose Other Payment Method</div>
+            <div class="choose_payment_heading">{{ 'Choose Other Payment Method' | t }}</div>
             <div class="payment__fullContainer_leftContainer_paymentInstrument">
                 <!-- Credit Card -->
                 <div class="payment__fullContainer_leftContainer_eachPaymentInstruments">
                     <input class="radioButton" type="radio" />
-                    <div class="radioButtonText">Credit Card</div>
+                    <div class="radioButtonText">{{ 'Credit Card' | t }}</div>
                     <div class="paymentIconList">
                         <img class="payment_icon_img" src="https://st.redbus.in/paas/images/mobile/v2/visa.png"
                             alt="" />
@@ -52,7 +52,7 @@
                 <!-- Debit Card -->
                 <div class="payment__fullContainer_leftContainer_eachPaymentInstruments">
                     <input class="radioButton" type="radio" />
-                    <div class="radioButtonText">Debit Card</div>
+                    <div class="radioButtonText">{{ 'Debit Card' | t }}</div>
                     <div class="paymentIconList">
                         <img class="payment_icon_img" src="https://st.redbus.in/paas/images/mobile/v2/visa.png"
                             alt="" />
@@ -65,13 +65,13 @@
                 <!-- Wallets -->
                 <div class="payment__fullContainer_leftContainer_eachPaymentInstruments">
                     <input class="radioButton" type="radio" />
-                    <div class="radioButtonText">Wallets</div>
+                    <div class="radioButtonText">{{ 'Wallets' | t }}</div>
                     <img class="payment_icon_img" src="https://st.redbus.in/paas/images/web/v2/amazonpay.png" alt="" />
                 </div>
                 <!-- Net Banking -->
                 <div class="payment__fullContainer_leftContainer_eachPaymentInstruments">
                     <input class="radioButton" type="radio" />
-                    <div class="radioButtonText">Net Banking</div>
+                    <div class="radioButtonText">{{ 'Net Banking' | t }}</div>
                     <div class="paymentIconList">
                         <img class="payment_icon_img" src="https://st.redbus.in/paas/images/web/v2/axis.png" alt="" />
                         <img class="payment_icon_img" src="https://st.redbus.in/paas/images/web/v2/sbi.png" alt="" />
@@ -83,14 +83,14 @@
             </div>
         </div>
         <div class="UpiPaymentText">
-            UPI PAYMENT USING PHONEPAY / GPAY / AMAZONPAY ETC...
+            {{ 'UPI PAYMENT USING PHONEPAY / GPAY / AMAZONPAY ETC...' | t }}
         </div>
         <div class="payment__fullContainer_leftContainer_paymentInstrument">
             <!-- UPI payment methods -->
             <div class="payment__fullContainer_leftContainer_eachPaymentInstruments">
                 <input class="radioButton" type="radio" />
-                <div class="radioButtonText">Pay through QR Code</div>
-                <div class="payment__fullContainer_leftContainer_eachPaymentInstruments_new">New</div>
+                <div class="radioButtonText">{{ 'Pay through QR Code' | t }}</div>
+                <div class="payment__fullContainer_leftContainer_eachPaymentInstruments_new">{{ 'New' | t }}</div>
                 <div class="paymentIconList">
                     <img class="payment_icon_img" src="https://st.redbus.in/paas/images/web/v2/upi/gpay.svg" alt="" />
                     <img class="payment_icon_img" src="https://st.redbus.in/paas/images/web/v2/upi/phonepe.svg"
@@ -102,8 +102,8 @@
             <!-- Pay through UPI ID -->
             <div class="payment__fullContainer_leftContainer_eachPaymentInstruments">
                 <input class="radioButton" type="radio" />
-                <div class="radioButtonText">Pay through UPI ID</div>
-                <div class="payment__fullContainer_leftContainer_eachPaymentInstruments_new">New</div>
+                <div class="radioButtonText">{{ 'Pay through UPI ID' | t }}</div>
+                <div class="payment__fullContainer_leftContainer_eachPaymentInstruments_new">{{ 'New' | t }}</div>
                 <div class="paymentIconList">
                     <img class="payment_icon_img" src="https://st.redbus.in/paas/images/web/v2/upi/gpay.svg" alt="" />
                     <img class="payment_icon_img" src="https://st.redbus.in/paas/images/web/v2/upi/phonepe.svg"
@@ -119,21 +119,21 @@
         <div class="payment__fullContainer_rightContainer_trip_container">
           <div class="travel_operator_info">
             <div class="travel_title">{{ operatorname }}</div>
-            <div class="travel_specification">Seater / A/C / Sleeper</div>
+            <div class="travel_specification">{{ 'Seater / A/C / Sleeper' | t }}</div>
           </div>
           <div class="line"></div>
           <div style="display: flex; justify-content: space-between;">
             <div style="display: flex; justify-content: space-between; width: 200px;">
               <mat-icon class="icons">date_range</mat-icon>
               <div style="display: flex; flex-direction: column;">
-                <div class="travel_specification">Booking Date</div>
+                <div class="travel_specification">{{ 'Booking Date' | t }}</div>
                 <div style="display: flex; width: 150px;">
                   <div>{{ bookingdate | date: 'yyyy-MM-dd' }}</div>
                 </div>
               </div>
             </div>
             <div style="display: flex; flex-direction: column; margin-right: 10px;">
-              <div>Seats Booked</div>
+              <div>{{ 'Seats Booked' | t }}</div>
               <div>{{ passseatarray }}</div>
             </div>
           </div>
@@ -142,17 +142,17 @@
             <div style="display: flex; justify-content: space-between; width: 150px;">
               <mat-icon class="icons">location_on</mat-icon>
               <div style="display: flex; flex-direction: column;">
-                <div class="travel_specification">Boarding Point</div>
-                <div>{{ routedetails.departureLocation.name }}</div>                
+                <div class="travel_specification">{{ 'Boarding Point' | t }}</div>
+                <div>{{ routedetails.departureLocation.name | t }}</div>                
                 <div>{{ bookingdate }}</div>
                 <div>{{ busdepauturetime }}:00</div> 
-                 <div>{{routedetails.departureLocation.name}}</div>
+                 <div>{{ routedetails.departureLocation.name | t }}</div>
                 
               </div>
             </div>
             <div style="display: flex; flex-direction: column;">
-              <div class="travel_specification">Dropping Point</div>
-              <div>{{ routedetails.arrivalLocation.name }}</div> 
+              <div class="travel_specification">{{ 'Dropping Point' | t }}</div>
+              <div>{{ routedetails.arrivalLocation.name | t }}</div> 
               <div>{{ bookingdate }}</div>
               <div>{{ busarrivaltime }}:00</div>
             </div>
@@ -164,12 +164,12 @@
         </div>
         <div class="payment__fullContainer_rightContainer_fair_container">
           <div style="display: flex; justify-content: space-between;">
-            <div class="travel_title">FARE BREAKUP</div>
+            <div class="travel_title">{{ 'FARE BREAKUP' | t }}</div>
             <img src="https://s3.rdbuz.com/Images/webplatform/Common/Payment/down.svg" width="14" height="14" alt="">
           </div>
           <div style="display: flex; justify-content: space-between; margin-top: 10px;"></div>
           <div style="display: flex; justify-content: space-between; margin-top: 10px;">
-            <div class="travel_specification" style="font-weight: bold;">Total Payable</div>
+            <div class="travel_specification" style="font-weight: bold;">{{ 'Total Payable' | t }}</div>
             <div class="travel_specification" style="font-weight: bold;">Rs. {{passfare}}</div>
           </div>
         </div>

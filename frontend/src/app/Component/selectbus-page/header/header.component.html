@@ -1,13 +1,13 @@
 <div class="Header">
     <div class="HeaderOne">
         <p>
-            Home &gt; Bus Tickets &gt; {{this.departure}} Bus &gt; {{this.departure}} to {{this.arrival}}
+            {{ 'Home &gt; Bus Tickets &gt; {departure} Bus &gt; {departure} to {arrival}' | t:{departure: (departure | t), arrival: (arrival | t)} }}
         </p>
-        <p>Fare Starts from INR 100 </p>
+        <p>{{ 'Fare Starts from INR 100' | t }} </p>
     </div>
     <div class="HeaderTwo">
         <h3>
-            Departure to {{this.arrival}} on {{this.date}}
+            {{ 'Departure to {arrival} on {date}' | t:{arrival: (arrival | t), date: date} }}
         </h3>
     </div>
 </div>

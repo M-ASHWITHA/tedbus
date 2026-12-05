@@ -1,47 +1,47 @@
 import { Component, OnInit } from '@angular/core';
 import { NotificationService, NOTIFICATION_TYPES } from '../../service/notification.service';
+import { I18nService } from '../../i18n/i18n.service';
 
 // /notifications  -  notification history + settings
 @Component({
   selector: 'app-notifications-page',
   template: `
     <div class="max-w-3xl mx-auto px-4 py-6">
-      <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Notifications</h1>
+      <h1 class="text-2xl md:text-3xl font-bold text-gray-800">{{ 'Notifications' | t }}</h1>
 
       <div *ngIf="!ns.isLoggedIn" class="mt-4 p-4 rounded-lg bg-yellow-50 border border-yellow-300 text-yellow-800">
-        Please sign in with Google (button at the top right) to see your notifications.
-        If you are already signed in, sign out and sign in again once.
+        {{ 'Please sign in with Google (button at the top right) to see your notifications. If you are already signed in, sign out and sign in again once.' | t }}
       </div>
 
       <ng-container *ngIf="ns.isLoggedIn">
         <!-- tabs -->
         <div class="flex gap-2 mt-4 mb-4">
           <button type="button" (click)="tab = 'history'" class="px-4 min-h-[40px] rounded-full border"
-                  [ngClass]="tab === 'history' ? 'bg-[#d84e55] text-white border-[#d84e55]' : 'bg-white text-gray-700 border-gray-300'">History</button>
+                  [ngClass]="tab === 'history' ? 'bg-[#d84e55] text-white border-[#d84e55]' : 'bg-white text-gray-700 border-gray-300'">{{ 'History' | t }}</button>
           <button type="button" (click)="openSettings()" class="px-4 min-h-[40px] rounded-full border"
-                  [ngClass]="tab === 'settings' ? 'bg-[#d84e55] text-white border-[#d84e55]' : 'bg-white text-gray-700 border-gray-300'">Settings</button>
+                  [ngClass]="tab === 'settings' ? 'bg-[#d84e55] text-white border-[#d84e55]' : 'bg-white text-gray-700 border-gray-300'">{{ 'Settings' | t }}</button>
         </div>
 
         <!-- ================= HISTORY ================= -->
         <div *ngIf="tab === 'history'">
           <div class="flex gap-2 overflow-x-auto pb-2">
             <button type="button" (click)="setType('')" class="px-3 min-h-[36px] rounded-full border text-sm whitespace-nowrap"
-                    [ngClass]="filterType === '' ? 'bg-gray-800 text-white border-gray-800' : 'bg-white text-gray-700 border-gray-300'">All</button>
+                    [ngClass]="filterType === '' ? 'bg-gray-800 text-white border-gray-800' : 'bg-white text-gray-700 border-gray-300'">{{ 'All' | t }}</button>
             <button *ngFor="let t of types" type="button" (click)="setType(t.key)"
                     class="px-3 min-h-[36px] rounded-full border text-sm whitespace-nowrap"
                     [ngClass]="filterType === t.key ? 'bg-gray-800 text-white border-gray-800' : 'bg-white text-gray-700 border-gray-300'">
-              {{ t.icon }} {{ t.label }}
+              {{ t.icon }} {{ t.label | t }}
             </button>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 my-3">
             <label class="flex items-center gap-2 text-sm text-gray-700">
-              <input type="checkbox" [(ngModel)]="unreadOnly" (change)="reload()"> Show unread only
+              <input type="checkbox" [(ngModel)]="unreadOnly" (change)="reload()"> {{ 'Show unread only' | t }}
             </label>
-            <button type="button" (click)="readAll()" class="px-3 min-h-[36px] rounded-lg border border-gray-300 text-sm hover:bg-gray-50">Mark all as read</button>
+            <button type="button" (click)="readAll()" class="px-3 min-h-[36px] rounded-lg border border-gray-300 text-sm hover:bg-gray-50">{{ 'Mark all as read' | t }}</button>
           </div>
 
-          <div *ngIf="error" class="p-3 rounded-lg bg-red-50 border border-red-300 text-red-700 text-sm mb-3">{{ error }}</div>
+          <div *ngIf="error" class="p-3 rounded-lg bg-red-50 border border-red-300 text-red-700 text-sm mb-3">{{ error | t }}</div>
 
           <div class="flex flex-col gap-3">
             <div *ngFor="let n of items" (click)="open(n)"
@@ -51,18 +51,18 @@ import { NotificationService, NOTIFICATION_TYPES } from '../../service/notificat
                 <span class="text-2xl leading-none">{{ iconFor(n.type) }}</span>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-2">
-                    <p class="font-semibold text-gray-800 break-words">{{ n.title }}</p>
-                    <span *ngIf="!n.read" class="w-2.5 h-2.5 rounded-full bg-[#d84e55] shrink-0" title="Unread"></span>
+                    <p class="font-semibold text-gray-800 break-words">{{ n | ntext:'title' }}</p>
+                    <span *ngIf="!n.read" class="w-2.5 h-2.5 rounded-full bg-[#d84e55] shrink-0" [title]="'Unread' | t"></span>
                   </div>
-                  <p class="text-sm text-gray-600 mt-1 break-words">{{ n.message }}</p>
-                  <p class="text-xs text-gray-400 mt-1">{{ n.createdAt | date:'medium' }}</p>
+                  <p class="text-sm text-gray-600 mt-1 break-words">{{ n | ntext:'message' }}</p>
+                  <p class="text-xs text-gray-400 mt-1">{{ n.createdAt | tdate:'medium' }}</p>
 
                   <!-- delivery status of each channel -->
                   <div class="flex flex-wrap gap-2 mt-2">
                     <span *ngFor="let c of n.channels" class="text-xs px-2 py-0.5 rounded-full"
                           [ngClass]="chipClass(c.status)" [title]="c.lastError || ''">
-                      {{ channelLabel(c.channel) }}: {{ statusLabel(c.status) }}
-                      <ng-container *ngIf="c.status === 'retrying'"> (try {{ c.attempts }}/3, next {{ c.nextRetryAt | date:'shortTime' }})</ng-container>
+                      {{ channelLabel(c.channel) | t }}: {{ statusLabel(c.status) | t }}
+                      <ng-container *ngIf="c.status === 'retrying'"> ({{ 'try' | t }} {{ c.attempts }}/3, {{ 'next' | t }} {{ c.nextRetryAt | tdate:'shortTime' }})</ng-container>
                     </span>
                   </div>
                 </div>
@@ -70,12 +70,12 @@ import { NotificationService, NOTIFICATION_TYPES } from '../../service/notificat
             </div>
           </div>
 
-          <p *ngIf="loading" class="text-center text-gray-500 py-6">Loading…</p>
+          <p *ngIf="loading" class="text-center text-gray-500 py-6">{{ 'Loading…' | t }}</p>
           <p *ngIf="!loading && !error && items.length === 0" class="text-center text-gray-500 py-10">
-            No notifications yet. Make a booking, or use <b>Settings → Send me a test notification</b>.
+            No notifications yet. Make a booking, or use <b>{{ 'Settings → Send me a test notification' | t }}</b>.
           </p>
           <div *ngIf="hasMore && !loading" class="text-center mt-4">
-            <button type="button" (click)="more()" class="px-6 min-h-[44px] rounded-lg border border-gray-300 hover:bg-gray-50">Load more</button>
+            <button type="button" (click)="more()" class="px-6 min-h-[44px] rounded-lg border border-gray-300 hover:bg-gray-50">{{ 'Load more' | t }}</button>
           </div>
         </div>
 
@@ -83,61 +83,61 @@ import { NotificationService, NOTIFICATION_TYPES } from '../../service/notificat
         <div *ngIf="tab === 'settings' && prefs" class="bg-white rounded-xl border border-gray-200 p-4 md:p-6 flex flex-col gap-5">
 
           <label class="flex flex-col gap-1">
-            <span class="text-sm font-medium text-gray-700">Notification language</span>
-            <select [(ngModel)]="prefs.language" class="border border-gray-300 rounded-lg px-3 min-h-[44px] bg-white">
-              <option *ngFor="let l of prefs.languages" [value]="l.code">{{ l.label }}</option>
+            <span class="text-sm font-medium text-gray-700">{{ 'Notification language' | t }}</span>
+            <select [(ngModel)]="prefs.language" (ngModelChange)="onLanguage($event)" class="border border-gray-300 rounded-lg px-3 min-h-[44px] bg-white">
+              <option *ngFor="let l of i18n.languages" [value]="l.code">{{ l.name }}</option>
             </select>
-            <span class="text-xs text-gray-500">New notifications are written in this language.</span>
+            <span class="text-xs text-gray-500">{{ 'New notifications are written in this language.' | t }}</span>
           </label>
 
           <div class="flex flex-col gap-3">
-            <p class="text-sm font-medium text-gray-700">How should we reach you?</p>
+            <p class="text-sm font-medium text-gray-700">{{ 'How should we reach you?' | t }}</p>
             <label class="flex items-center justify-between gap-3 border border-gray-200 rounded-lg p-3">
-              <span><b>Email</b><br><span class="text-xs text-gray-500">Booking, cancellation, schedule and reminder emails</span></span>
+              <span><b>{{ 'Email' | t }}</b><br><span class="text-xs text-gray-500">{{ 'Booking, cancellation, schedule and reminder emails' | t }}</span></span>
               <input type="checkbox" [(ngModel)]="prefs.email" class="w-5 h-5">
             </label>
             <label class="flex items-center justify-between gap-3 border border-gray-200 rounded-lg p-3">
-              <span><b>Push notifications</b><br><span class="text-xs text-gray-500">Pop-ups on your phone or computer (turn on per device below)</span></span>
+              <span><b>{{ 'Push notifications' | t }}</b><br><span class="text-xs text-gray-500">{{ 'Pop-ups on your phone or computer (turn on per device below)' | t }}</span></span>
               <input type="checkbox" [(ngModel)]="prefs.push" class="w-5 h-5">
             </label>
             <label class="flex items-center justify-between gap-3 border border-gray-200 rounded-lg p-3">
-              <span><b>Offers and promotions</b><br><span class="text-xs text-gray-500">Turn off to stop all promotional messages</span></span>
+              <span><b>{{ 'Offers and promotions' | t }}</b><br><span class="text-xs text-gray-500">{{ 'Turn off to stop all promotional messages' | t }}</span></span>
               <input type="checkbox" [(ngModel)]="prefs.promotional" class="w-5 h-5">
             </label>
-            <p class="text-xs text-gray-500">In-app notifications (this page and the bell) are always on.</p>
+            <p class="text-xs text-gray-500">{{ 'In-app notifications (this page and the bell) are always on.' | t }}</p>
           </div>
 
           <div class="flex items-center gap-3 flex-wrap">
             <button type="button" (click)="save()" [disabled]="saving"
-                    class="px-5 min-h-[44px] rounded-lg bg-[#d84e55] text-white font-medium disabled:opacity-50">{{ saving ? 'Saving…' : 'Save settings' }}</button>
-            <span *ngIf="saveMessage" class="text-sm text-green-700">{{ saveMessage }}</span>
+                    class="px-5 min-h-[44px] rounded-lg bg-[#d84e55] text-white font-medium disabled:opacity-50">{{ (saving ? 'Saving…' : 'Save settings') | t }}</button>
+            <span *ngIf="saveMessage" class="text-sm text-green-700">{{ saveMessage | t }}</span>
           </div>
 
           <hr>
 
           <div class="flex flex-col gap-2">
-            <p class="text-sm font-medium text-gray-700">Push notifications on this device</p>
+            <p class="text-sm font-medium text-gray-700">{{ 'Push notifications on this device' | t }}</p>
             <p class="text-sm text-gray-600">
               <ng-container [ngSwitch]="pushState">
-                <span *ngSwitchCase="'unsupported'">This browser does not support push notifications.</span>
-                <span *ngSwitchCase="'denied'">Notifications are blocked for this site. Allow them in your browser settings.</span>
-                <span *ngSwitchCase="'enabled'">✅ Push is ON for this device.</span>
-                <span *ngSwitchDefault>Push is OFF for this device.</span>
+                <span *ngSwitchCase="'unsupported'">{{ 'This browser does not support push notifications.' | t }}</span>
+                <span *ngSwitchCase="'denied'">{{ 'Notifications are blocked for this site. Allow them in your browser settings.' | t }}</span>
+                <span *ngSwitchCase="'enabled'">{{ '✅ Push is ON for this device.' | t }}</span>
+                <span *ngSwitchDefault>{{ 'Push is OFF for this device.' | t }}</span>
               </ng-container>
             </p>
             <div class="flex gap-2 flex-wrap">
-              <button *ngIf="pushState === 'disabled'" type="button" (click)="turnOnPush()" class="px-4 min-h-[44px] rounded-lg border border-gray-300 hover:bg-gray-50">Turn on push for this device</button>
-              <button *ngIf="pushState === 'enabled'" type="button" (click)="turnOffPush()" class="px-4 min-h-[44px] rounded-lg border border-gray-300 hover:bg-gray-50">Turn off push for this device</button>
+              <button *ngIf="pushState === 'disabled'" type="button" (click)="turnOnPush()" class="px-4 min-h-[44px] rounded-lg border border-gray-300 hover:bg-gray-50">{{ 'Turn on push for this device' | t }}</button>
+              <button *ngIf="pushState === 'enabled'" type="button" (click)="turnOffPush()" class="px-4 min-h-[44px] rounded-lg border border-gray-300 hover:bg-gray-50">{{ 'Turn off push for this device' | t }}</button>
             </div>
-            <p *ngIf="pushMessage" class="text-sm text-gray-700">{{ pushMessage }}</p>
+            <p *ngIf="pushMessage" class="text-sm text-gray-700">{{ pushMessage | t }}</p>
           </div>
 
           <hr>
 
           <div class="flex flex-col gap-2">
-            <p class="text-sm font-medium text-gray-700">Try it</p>
-            <button type="button" (click)="sendTest()" class="self-start px-4 min-h-[44px] rounded-lg border border-gray-300 hover:bg-gray-50">Send me a test notification</button>
-            <p *ngIf="testMessage" class="text-sm text-gray-700">{{ testMessage }}</p>
+            <p class="text-sm font-medium text-gray-700">{{ 'Try it' | t }}</p>
+            <button type="button" (click)="sendTest()" class="self-start px-4 min-h-[44px] rounded-lg border border-gray-300 hover:bg-gray-50">{{ 'Send me a test notification' | t }}</button>
+            <p *ngIf="testMessage" class="text-sm text-gray-700">{{ testMessage | t }}</p>
           </div>
         </div>
       </ng-container>
@@ -165,7 +165,12 @@ export class NotificationsPageComponent implements OnInit {
   pushMessage: string = '';
   testMessage: string = '';
 
-  constructor(public ns: NotificationService) {}
+  constructor(public ns: NotificationService, public i18n: I18nService) {}
+
+  /** the language picked here also changes the whole app, at once */
+  onLanguage(code: string): void {
+    this.i18n.setLang(code);
+  }
 
   ngOnInit(): void {
     if (!this.ns.isLoggedIn) return;

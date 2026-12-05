@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { BusService } from '../../../service/bus.service';
+import { tr } from '../../../i18n/i18n.service';
 
 @Component({
   selector: 'app-my-trip',
@@ -12,10 +13,10 @@ export class MyTripComponent  {
 
   // Task 2: cancel an upcoming booking (a cancellation notification is sent by the server)
   cancel(b:any){
-    if(!confirm('Cancel this booking?')) return;
+    if(!confirm(tr('Cancel this booking?'))) return;
     this.busService.cancelbooking(b._id).subscribe({
       next: ()=>{ b.status='cancelled'; },
-      error: (e)=>{ alert((e && e.error && e.error.message) || 'Could not cancel. Please sign out and sign in again, then retry.'); }
+      error: (e)=>{ alert(tr((e && e.error && e.error.message) || 'Could not cancel. Please sign out and sign in again, then retry.')); }
     });
   }
  
