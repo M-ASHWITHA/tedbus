@@ -72,6 +72,11 @@ const bookingSchema = new Schema({
     type: Boolean,
     required: false,
   },
+  // Task 2: true once the "journey reminder" notification was sent
+  reminderSent: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 module.exports = mongoose.model("Bookings", bookingSchema);

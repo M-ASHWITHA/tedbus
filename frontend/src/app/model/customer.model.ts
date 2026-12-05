@@ -8,9 +8,8 @@ export interface Customer{
     email:string;
     dateofbirth?:string;
     profilepicture?:string;
-    // added for Task 1 (community)
-    credential?:string;   // Google login proof sent to the server
-    token?:string;        // login token the server sends back
+    credential?:string;
+    token?:string;
     isVerified?:boolean;
     role?:string;
 }

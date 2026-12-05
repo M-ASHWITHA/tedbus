@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DataserviceService } from '../../service/dataservice.service';
 import { HttpClient } from '@angular/common/http';
 import { BusService } from '../../service/bus.service';
@@ -28,7 +28,7 @@ export class PaymentPageComponent implements OnInit{
   isinsurance:boolean=false
   iscoviddonated:Boolean=false
   bookingdate:string=new Date().toISOString().split('T')[0]
-constructor(private route:ActivatedRoute, private dataservice : DataserviceService,private http:HttpClient,private busservice:BusService){}
+constructor(private route:ActivatedRoute, private dataservice : DataserviceService,private http:HttpClient,private busservice:BusService,private router:Router){}
 ngOnInit(): void {
   this.route.params.subscribe(params=>{
     const passSeatsArray = params['selectedseat'];
@@ -77,6 +77,15 @@ getloggedinuser():any{
 }
 
 makepayment():void{
+  // Task 2: clear messages instead of failing silently
+  if(!this.customerid || !this.customerid._id){
+    alert('Please sign in with Google (top right), then book again.');
+    return;
+  }
+  if(!this.routedetails || !this.routedetails.departureLocation || !this.routedetails.arrivalLocation){
+    alert('Your trip details were lost (this happens if you refresh the page). Please search for the bus again and book from the start.');
+    return;
+  }
   let myBooking: any = {};
     myBooking.customerId = this.customerid._id;
     myBooking.passengerDetails = this.passengerdetails;
@@ -104,9 +113,13 @@ makepayment():void{
     this.busservice.addbusmongo(myBooking).subscribe({
       next:(response)=>{
         console.log('Bus post request success',response);
+        alert('Booking confirmed! You will find it in your profile under My Trips, and in your notifications.');
+        this.router.navigate(['/profile']);
       },
       error:(error)=>{
         console.error('Post request failed',error)
+        const reason = (error && error.error && error.error.message) ? error.error.message : 'Could not reach the server. Is the backend running?';
+        alert('Booking failed: ' + reason);
       }
     })
 }

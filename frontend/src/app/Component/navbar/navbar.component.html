@@ -75,7 +75,10 @@
    
     <!-- navbar right part starts here  -->
     <div id="google-btn" *ngIf="!isloggedIn"></div>
+    <!-- Task 2: bell on small screens -->
+    <app-notification-bell class="md:hidden" *ngIf="isloggedIn"></app-notification-bell>
     <div class="hidden md:flex items-center gap-3"  *ngIf="isloggedIn">
+        <app-notification-bell></app-notification-bell>
         
         <a class="flex items-center justify-center gap-2 h-10 px-2 rounded-lg hover:bg-gray-100">
             <i class="fa-solid fa-headset text-[#4a4a4a] text-xl"></i>
@@ -88,9 +91,11 @@
             <i class="fa-solid fa-angle-down  text-[#4a4a4a] text-xl"></i>
         </button>
         <mat-menu #menu="matMenu">
-            <button mat-menu-item>My Trips</button>
+            <button mat-menu-item (click)="navigate('/profile')">My Trips</button>
             <button mat-menu-item>Wallet/Cards</button>
             <button mat-menu-item (click)="navigate('/profile')">My Profile</button>
+            <button mat-menu-item (click)="navigate('/notifications')">Notifications</button>
+            <button mat-menu-item *ngIf="isAdmin" (click)="navigate('/admin/notifications')">Admin: Notifications</button>
             <button mat-menu-item (click)="navigate('/community')">Community</button>
             <button mat-menu-item (click)="navigate('/community/user/' + myId)">My Community Activity</button>
             <button mat-menu-item *ngIf="isAdmin" (click)="navigate('/community/moderation')">Moderation</button>

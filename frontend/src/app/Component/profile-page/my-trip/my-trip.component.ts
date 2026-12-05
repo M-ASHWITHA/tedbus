@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { BusService } from '../../../service/bus.service';
 
 @Component({
   selector: 'app-my-trip',
@@ -7,6 +8,16 @@ import { Component, Input } from '@angular/core';
 })
 export class MyTripComponent  {
   @Input() booking:any
+  constructor(private busService: BusService) {}
+
+  // Task 2: cancel an upcoming booking (a cancellation notification is sent by the server)
+  cancel(b:any){
+    if(!confirm('Cancel this booking?')) return;
+    this.busService.cancelbooking(b._id).subscribe({
+      next: ()=>{ b.status='cancelled'; },
+      error: (e)=>{ alert((e && e.error && e.error.message) || 'Could not cancel. Please sign out and sign in again, then retry.'); }
+    });
+  }
  
 
   imageArr = [

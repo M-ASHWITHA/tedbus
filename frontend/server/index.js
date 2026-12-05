@@ -15,6 +15,7 @@ app.use(bookingroute)
 app.use(routesroute)
 app.use(customerroutes)
 app.use('/api/community', require('./routes/community'))   // Task 1: community
+app.use('/api/notifications', require('./routes/notifications'))   // Task 2: notifications
 
 const DBURL=process.env.MONGO_URI
 mongoose.connect(DBURL)
@@ -24,6 +25,8 @@ mongoose.connect(DBURL)
 app.get('/',(req,res)=>{
     res.send('Hello , Ted bus is working')
 })
+
+require('./services/jobs').start()   // Task 2: retries + journey reminders
 
 const PORT= process.env.PORT || 5000
 app.listen(PORT,()=>{

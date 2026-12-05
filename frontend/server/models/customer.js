@@ -40,6 +40,27 @@ const customerSchema = new Schema({
     type: String,
     default: "user",
   },
+  // --- added for Task 2 (notifications) ---
+  // language used for notifications (and, later, for the whole app)
+  language: {
+    type: String,
+    default: "en",
+  },
+  notificationPreferences: {
+    email: { type: Boolean, default: true },
+    push: { type: Boolean, default: true },
+    promotional: { type: Boolean, default: true },
+  },
+  // browsers/devices that allowed push notifications
+  pushSubscriptions: [
+    {
+      endpoint: { type: String, required: true },
+      keys: {
+        p256dh: { type: String, required: true },
+        auth: { type: String, required: true },
+      },
+    },
+  ],
 });
 
 module.exports=mongoose.model("Customers",customerSchema)

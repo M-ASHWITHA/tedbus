@@ -27,6 +27,13 @@
         <p>
           <span class="material-icons" >radio_button_checked</span> Total Fare: {{ booking.fare }}
         </p>
+        <p style="margin-top:6px">
+          <span style="padding:2px 10px;border-radius:999px;font-size:12px"
+                [style.background]="booking.status === 'cancelled' ? '#fee2e2' : '#dcfce7'"
+                [style.color]="booking.status === 'cancelled' ? '#b91c1c' : '#15803d'">{{ booking.status }}</span>
+          <button *ngIf="booking.status === 'upcoming'" type="button" (click)="cancel(booking)"
+                  style="margin-left:10px;min-height:36px;padding:0 14px;border:1px solid #d84e55;color:#d84e55;border-radius:8px;background:#fff">Cancel booking</button>
+        </p>
       </div>
       <div class="SingleTrip__persondetails">
         <div class="heading" style="font-weight: 600; font-size: large;">Passenger Details</div>

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Bus } from "../model/bus.model"
 import { url } from '../config';
@@ -41,6 +41,13 @@ addbusmongo(myBooking:any):Observable<Booking>{
 getbusmongo(id:string):Observable<Booking[]>{
   const url=`${this.busbookapi}${id}`;
   return this.http.get<Booking[]>(url);
+}
+
+// Task 2: cancel a booking (needs the login token)
+cancelbooking(id:string):Observable<any>{
+  let token = '';
+  try { token = JSON.parse(sessionStorage.getItem('Loggedinuser') || '{}').token || ''; } catch (e) {}
+  return this.http.patch<any>(`${this.busbookapi}${id}/cancel`, {}, { headers: new HttpHeaders({ Authorization: 'Bearer ' + token }) });
 }
 
 }

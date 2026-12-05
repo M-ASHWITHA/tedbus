@@ -40,6 +40,11 @@ import { PostFormComponent } from './Component/community/post-form.component';
 import { PostDetailComponent } from './Component/community/post-detail.component';
 import { CommunityUserComponent } from './Component/community/community-user.component';
 import { ModerationComponent } from './Component/community/moderation.component';
+// Task 2: notifications
+import { NotificationBellComponent } from './Component/notifications/notification-bell.component';
+import { NotificationToastComponent } from './Component/notifications/notification-toast.component';
+import { NotificationsPageComponent } from './Component/notifications/notifications-page.component';
+import { AdminNotificationsComponent } from './Component/notifications/admin-notifications.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -66,7 +71,11 @@ import { ModerationComponent } from './Component/community/moderation.component'
     PostFormComponent,
     PostDetailComponent,
     CommunityUserComponent,
-    ModerationComponent
+    ModerationComponent,
+    NotificationBellComponent,
+    NotificationToastComponent,
+    NotificationsPageComponent,
+    AdminNotificationsComponent
   ],
   imports: [
     BrowserModule,

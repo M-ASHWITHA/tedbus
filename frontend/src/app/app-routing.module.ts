@@ -9,6 +9,8 @@ import { PostFormComponent } from './Component/community/post-form.component';
 import { PostDetailComponent } from './Component/community/post-detail.component';
 import { CommunityUserComponent } from './Component/community/community-user.component';
 import { ModerationComponent } from './Component/community/moderation.component';
+import { NotificationsPageComponent } from './Component/notifications/notifications-page.component';
+import { AdminNotificationsComponent } from './Component/notifications/admin-notifications.component';
 const routes: Routes = [
   {path: '',component:LandingPageComponent},
   {path: 'select-bus',component:SelectbusPageComponent},
@@ -19,7 +21,10 @@ const routes: Routes = [
   {path:'community/new',component:PostFormComponent},
   {path:'community/post/:id',component:PostDetailComponent},
   {path:'community/user/:id',component:CommunityUserComponent},
-  {path:'community/moderation',component:ModerationComponent}
+  {path:'community/moderation',component:ModerationComponent},
+  // Task 2: notifications
+  {path:'notifications',component:NotificationsPageComponent},
+  {path:'admin/notifications',component:AdminNotificationsComponent}
 ];
 
 @NgModule({
