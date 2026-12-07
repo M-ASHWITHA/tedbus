@@ -16,6 +16,7 @@ app.use(routesroute)
 app.use(customerroutes)
 app.use('/api/community', require('./routes/community'))   // Task 1: community
 app.use('/api/notifications', require('./routes/notifications'))   // Task 2: notifications
+app.use('/api/route-planner', require('./routes/routePlanner'))   // Task 4: route planner
 
 const DBURL=process.env.MONGO_URI
 mongoose.connect(DBURL)

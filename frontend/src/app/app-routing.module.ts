@@ -11,6 +11,7 @@ import { CommunityUserComponent } from './Component/community/community-user.com
 import { ModerationComponent } from './Component/community/moderation.component';
 import { NotificationsPageComponent } from './Component/notifications/notifications-page.component';
 import { AdminNotificationsComponent } from './Component/notifications/admin-notifications.component';
+import { RoutePlannerComponent } from './Component/route-planner/route-planner.component';
 const routes: Routes = [
   {path: '',component:LandingPageComponent},
   {path: 'select-bus',component:SelectbusPageComponent},
@@ -24,7 +25,9 @@ const routes: Routes = [
   {path:'community/moderation',component:ModerationComponent},
   // Task 2: notifications
   {path:'notifications',component:NotificationsPageComponent},
-  {path:'admin/notifications',component:AdminNotificationsComponent}
+  {path:'admin/notifications',component:AdminNotificationsComponent},
+  // Task 4: route planner
+  {path:'route-planner',component:RoutePlannerComponent}
 ];
 
 @NgModule({

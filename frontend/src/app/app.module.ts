@@ -47,6 +47,7 @@ import { NotificationToastComponent } from './Component/notifications/notificati
 import { NotificationsPageComponent } from './Component/notifications/notifications-page.component';
 import { AdminNotificationsComponent } from './Component/notifications/admin-notifications.component';
 // Task 3: languages (i18n)
+import { RoutePlannerComponent } from './Component/route-planner/route-planner.component';
 import { TranslatePipe, TdatePipe, NotifTextPipe } from './i18n/translate.pipe';
 import { LanguageSelectorComponent } from './i18n/language-selector.component';
 @NgModule({
@@ -83,6 +84,7 @@ import { LanguageSelectorComponent } from './i18n/language-selector.component';
     TranslatePipe,
     TdatePipe,
     NotifTextPipe,
+    RoutePlannerComponent,
     LanguageSelectorComponent
   ],
   imports: [

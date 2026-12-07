@@ -66,6 +66,13 @@
                 <i class="fa-regular fa-comments text-xl group-hover:text-[#d84e55]"></i>
                 <p>{{ 'Community' | t }}</p>
             </a>
+
+            <!-- Task 4: route planner link -->
+            <a routerLink="/route-planner"
+                class="flex flex-col items-center justify-center text-center gap-1 px-2 py-3 rounded-lg group hover:bg-gray-100 cursor-pointer">
+                <i class="fa-solid fa-route text-xl group-hover:text-[#d84e55]"></i>
+                <p>{{ 'Route Planner' | t }}</p>
+            </a>
         </div>
     </div>
     <!-- navbar left part ends here -->
@@ -98,6 +105,7 @@
             <button mat-menu-item (click)="navigate('/profile')">{{ 'My Profile' | t }}</button>
             <button mat-menu-item (click)="navigate('/notifications')">{{ 'Notifications' | t }}</button>
             <button mat-menu-item *ngIf="isAdmin" (click)="navigate('/admin/notifications')">{{ 'Admin: Notifications' | t }}</button>
+            <button mat-menu-item (click)="navigate('/route-planner')">{{ 'Route Planner' | t }}</button>
             <button mat-menu-item (click)="navigate('/community')">{{ 'Community' | t }}</button>
             <button mat-menu-item (click)="navigate('/community/user/' + myId)">{{ 'My Community Activity' | t }}</button>
             <button mat-menu-item *ngIf="isAdmin" (click)="navigate('/community/moderation')">{{ 'Moderation' | t }}</button>
