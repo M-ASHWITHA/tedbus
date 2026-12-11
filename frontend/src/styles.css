@@ -10,3 +10,33 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 }
 
 
+
+/* ===== Task 5: dark mode =====
+   The toggle adds the class "dark" to <html>. In dark mode the whole page is colour-inverted, which turns every
+   light background dark and every dark text light on all pages at once (including Angular Material menus and dialogs).
+   hue-rotate(180deg) brings the colours (red, green, blue...) back to their normal hue.
+   Pictures, videos, logos and the map markers are inverted a second time, so they look normal. */
+html { transition: filter 0.25s ease; }
+html.dark {
+  filter: invert(1) hue-rotate(180deg);
+  background: #fff;   /* becomes near-black after the invert */
+}
+html.dark img,
+html.dark video,
+html.dark picture,
+html.dark iframe,
+html.dark canvas,
+html.dark svg image,
+html.dark [style*="background-image"],
+html.dark [class*="bg-[url"],
+html.dark .leaflet-marker-pane,
+html.dark .leaflet-overlay-pane,
+html.dark .leaflet-tooltip-pane,
+html.dark .leaflet-popup-pane,
+html.dark .no-dark-invert {
+  filter: invert(1) hue-rotate(180deg);
+}
+/* map tiles are NOT restored on purpose: inverted tiles give a dark map */
+@media print {
+  html.dark { filter: none; }
+}

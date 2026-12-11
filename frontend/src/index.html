@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!-- Task 5: apply the saved theme before the page paints, so there is no white flash in dark mode -->
+  <script>try{var t=localStorage.getItem('tedbus_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark'}if(t==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
   <meta charset="utf-8">
   <title>Tedbus</title>
   <base href="/">

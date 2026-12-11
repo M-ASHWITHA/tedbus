@@ -49,6 +49,7 @@ import { AdminNotificationsComponent } from './Component/notifications/admin-not
 // Task 3: languages (i18n)
 import { RoutePlannerComponent } from './Component/route-planner/route-planner.component';
 import { TranslatePipe, TdatePipe, NotifTextPipe } from './i18n/translate.pipe';
+import { ThemeToggleComponent } from './theme/theme-toggle.component';
 import { LanguageSelectorComponent } from './i18n/language-selector.component';
 @NgModule({
   declarations: [
@@ -85,7 +86,8 @@ import { LanguageSelectorComponent } from './i18n/language-selector.component';
     TdatePipe,
     NotifTextPipe,
     RoutePlannerComponent,
-    LanguageSelectorComponent
+    LanguageSelectorComponent,
+    ThemeToggleComponent
   ],
   imports: [
     MatTooltipModule,

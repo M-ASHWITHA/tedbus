@@ -496,4 +496,6 @@ export const TE: { [key: string]: string } = {
   "The map service could not be reached. Please try again in a moment.": "మ్యాప్ సేవను చేరుకోలేకపోయాం. దయచేసి కొంతసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
   "Too many requests. Please wait a minute.": "చాలా ఎక్కువ అభ్యర్థనలు. దయచేసి ఒక నిమిషం వేచి ఉండండి.",
   "Route not found.": "రూట్ కనబడలేదు.",
+  "Switch to dark mode": "డార్క్ మోడ్‌కి మారండి",
+  "Switch to light mode": "లైట్ మోడ్‌కి మారండి",
 };

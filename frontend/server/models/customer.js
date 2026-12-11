@@ -46,6 +46,11 @@ const customerSchema = new Schema({
     type: String,
     default: "en",
   },
+  // Task 5: the colour theme the user chose ('light' or 'dark'); empty = never chosen
+  theme: {
+    type: String,
+    enum: ['light', 'dark'],
+  },
   notificationPreferences: {
     email: { type: Boolean, default: true },
     push: { type: Boolean, default: true },

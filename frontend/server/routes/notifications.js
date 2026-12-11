@@ -79,19 +79,24 @@ router.get('/preferences', auth, wrap(async (req, res) => {
     push: p.push !== false,
     promotional: p.promotional !== false,
     language: req.user.language || 'en',
+    theme: req.user.theme || null,
     languages: LANGUAGES,
     pushDevices: (req.user.pushSubscriptions || []).length,
   });
 }));
 
 router.put('/preferences', auth, wrap(async (req, res) => {
-  const { email, push, promotional, language } = req.body;
+  const { email, push, promotional, language, theme } = req.body;
   if (typeof email === 'boolean') req.user.notificationPreferences.email = email;
   if (typeof push === 'boolean') req.user.notificationPreferences.push = push;
   if (typeof promotional === 'boolean') req.user.notificationPreferences.promotional = promotional;
   if (language !== undefined) {
     if (!LANGUAGES.some((l) => l.code === language)) return res.status(400).json({ message: 'Unsupported language' });
     req.user.language = language;
+  }
+  if (theme !== undefined) {
+    if (theme !== 'light' && theme !== 'dark') return res.status(400).json({ message: 'Unsupported theme' });
+    req.user.theme = theme;
   }
   await req.user.save();
   res.json({ ok: true });

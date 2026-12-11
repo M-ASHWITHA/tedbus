@@ -496,4 +496,6 @@ export const TA: { [key: string]: string } = {
   "The map service could not be reached. Please try again in a moment.": "வரைபட சேவையை அடைய முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.",
   "Too many requests. Please wait a minute.": "அதிக கோரிக்கைகள். ஒரு நிமிடம் காத்திருக்கவும்.",
   "Route not found.": "வழி கிடைக்கவில்லை.",
+  "Switch to dark mode": "இருண்ட பயன்முறைக்கு மாறு",
+  "Switch to light mode": "ஒளி பயன்முறைக்கு மாறு",
 };

@@ -496,4 +496,6 @@ export const HI: { [key: string]: string } = {
   "The map service could not be reached. Please try again in a moment.": "मैप सेवा से संपर्क नहीं हो सका। कृपया थोड़ी देर में फिर कोशिश करें।",
   "Too many requests. Please wait a minute.": "बहुत ज़्यादा अनुरोध। कृपया एक मिनट प्रतीक्षा करें।",
   "Route not found.": "रूट नहीं मिला।",
+  "Switch to dark mode": "डार्क मोड चालू करें",
+  "Switch to light mode": "लाइट मोड चालू करें",
 };
